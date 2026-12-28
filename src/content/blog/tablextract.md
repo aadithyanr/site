@@ -81,7 +81,7 @@ the exporter called `process.exit()` right after writing to stdout. on my mac, w
 
 agreeing, of course, still left open the possibility that both were wrong.
 
-![the sideways jimmy john’s nutrition guide, with its rotated headers marked](/img/blog/tablextract/jimmy-johns.png)
+[[tx:nutrition]]
 
 jimmy john’s lists eleven nutrients for each of six bread options. the parser lost the rotated headers. i was left with over a thousand numbers and no idea how much sodium was in my sandwich.
 
@@ -97,7 +97,7 @@ over two nights we ran **192 training jobs** and spent a little over $400 on ope
 
 i took 198 web tables and rendered them a second time without `<th>`, `<thead>`, bold text or styling. i kept the words, the numbers and the merged cells.
 
-![cell f1 before and after stripping header markup from the same 198 tables](/img/blog/tablextract/markup-stripped.png)
+[[tx:markup]]
 
 pandas went from **0.374 to 0.017**. tablextract went from **0.891 to 0.881**. i’d done the same thing to a lot of the training tables, so the model had some practice.
 

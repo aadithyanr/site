@@ -28,9 +28,9 @@ function Film() {
         ref={ref}
         playsInline
         muted
-        poster={base + "demo.jpg"}
+        poster={base + "demo.webp"}
         src={base + "demo.mp4"}
-        preload="metadata"
+        preload="auto"
         aria-label="tablextract converts café sales and a pdf tariff table into json"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -71,14 +71,25 @@ async function loadExtractor(): Promise<Extract> {
 }
 
 function Cafe() {
+  const cafe = useRef<HTMLElement>(null);
   const [extract, setExtract] = useState<Extract>();
   const [failed, setFailed] = useState(false);
   const [stripped, setStripped] = useState(false);
   const [qty, setQty] = useState("143");
   useEffect(() => {
-    loadExtractor()
-      .then((fn) => setExtract(() => fn))
-      .catch(() => setFailed(true));
+    // Keep the model off the critical path while the opening film loads.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadExtractor()
+          .then((fn) => setExtract(() => fn))
+          .catch(() => setFailed(true));
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(cafe.current!);
+    return () => observer.disconnect();
   }, []);
   const n = Number(qty);
   const headers =
@@ -110,7 +121,7 @@ function Cafe() {
     }
   }
   return (
-    <figure className={s.cafe}>
+    <figure ref={cafe} className={s.cafe}>
       <div className={s.top}>
         <span>café sales</span>
         <button
@@ -245,7 +256,14 @@ function Chart({
       href={url}
       aria-label={"open full size chart: " + alt}
     >
-      <Image unoptimized src={url} width={1520} height={height * 2} alt={alt} />
+      <Image
+        unoptimized
+        loading="lazy"
+        src={base + name + ".webp"}
+        width={1520}
+        height={height * 2}
+        alt={alt}
+      />
     </a>
   );
 }
@@ -283,6 +301,22 @@ export default function Tablextract({ kind }: { kind: string }) {
   if (kind === "demo") return <Film />;
   if (kind === "play") return <Cafe />;
   if (kind === "benchmarks") return <Benchmarks />;
+  if (kind === "nutrition")
+    return (
+      <Chart
+        name="jimmy-johns"
+        height={660}
+        alt="the sideways jimmy john’s nutrition guide, with its rotated headers marked"
+      />
+    );
+  if (kind === "markup")
+    return (
+      <Chart
+        name="markup-stripped"
+        height={580}
+        alt="cell f1 before and after stripping header markup from the same 198 tables"
+      />
+    );
   const name =
     kind === "size"
       ? "size-sweep"
