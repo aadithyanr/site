@@ -2,10 +2,14 @@ import tx from "@/components/blog/Tablextract.module.css";
 import Tablextract from "@/components/blog/Tablextract";
 import { TransitionLink as Link } from "glimm/next";
 import { notFound } from "next/navigation";
-import { getPostData } from "@/lib/blogs";
+import { getPostData, getSortedPosts } from "@/lib/blogs";
 import BlogMedia, { type BlogMediaKind } from "@/components/blog/BlogMedia";
 
 const mediaMarker = /<p>\[\[media:(cracked|community|food)\]\]<\/p>/g;
+
+export function generateStaticParams() {
+  return getSortedPosts().map(({ id }) => ({ slug: id }));
+}
 
 const Post = async ({ params }: { params: { slug: string } }) => {
   let post;
