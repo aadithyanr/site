@@ -268,6 +268,36 @@ function Chart({
   );
 }
 
+// Native lazy loading waits for closed details to open. Start decoding the
+// figure when its summary approaches, so expanding it needs no round trip.
+function ExpandableChart({ name }: { name: string }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const [title, alt, height] = extra[name];
+  useEffect(() => {
+    const node = ref.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const image = node.querySelector("img");
+        if (image) {
+          image.loading = "eager";
+          void image.decode().catch(() => {});
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <details className={s.more} ref={ref}>
+      <summary>{title}</summary>
+      <Chart name={name} alt={alt} height={height} />
+    </details>
+  );
+}
+
 function Benchmarks() {
   const [pdf, setPdf] = useState(true);
   return (
@@ -323,11 +353,5 @@ export default function Tablextract({ kind }: { kind: string }) {
       : kind === "speed"
         ? "speed-vs-accuracy"
         : kind;
-  const [title, alt, height] = extra[name];
-  return (
-    <details className={s.more}>
-      <summary>{title}</summary>
-      <Chart name={name} alt={alt} height={height} />
-    </details>
-  );
+  return <ExpandableChart name={name} />;
 }
