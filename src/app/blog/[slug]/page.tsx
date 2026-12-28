@@ -1,9 +1,9 @@
+import tx from "@/components/blog/Tablextract.module.css";
+import Tablextract from "@/components/blog/Tablextract";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostData } from "@/lib/blogs";
-import BlogMedia, {
-  type BlogMediaKind,
-} from "@/components/blog/BlogMedia";
+import BlogMedia, { type BlogMediaKind } from "@/components/blog/BlogMedia";
 
 const mediaMarker = /<p>\[\[media:(cracked|community|food)\]\]<\/p>/g;
 
@@ -15,6 +15,9 @@ const Post = async ({ params }: { params: { slug: string } }) => {
   } catch {
     notFound();
   }
+
+  const isTablextract = params.slug === "tablextract";
+  const marker = isTablextract ? /<p>\[\[tx:([a-z-]+)\]\]<\/p>/g : mediaMarker;
 
   return (
     <article className="article-page">
@@ -28,18 +31,22 @@ const Post = async ({ params }: { params: { slug: string } }) => {
         </div>
       </header>
 
-      <div className="post">
-        {post.contentHtml.split(mediaMarker).map((part, index) =>
-          index % 2 === 0 ? (
-            <div
-              className="post-copy"
-              dangerouslySetInnerHTML={{ __html: part }}
-              key={`copy-${index}`}
-            />
-          ) : (
-            <BlogMedia kind={part as BlogMediaKind} key={`media-${part}`} />
-          ),
-        )}
+      <div className={isTablextract ? `post ${tx.story}` : "post"}>
+        {post.contentHtml
+          .split(marker)
+          .map((part, index) =>
+            index % 2 === 0 ? (
+              <div
+                className="post-copy"
+                dangerouslySetInnerHTML={{ __html: part }}
+                key={`copy-${index}`}
+              />
+            ) : isTablextract ? (
+              <Tablextract kind={part} key={part} />
+            ) : (
+              <BlogMedia kind={part as BlogMediaKind} key={`media-${part}`} />
+            ),
+          )}
       </div>
 
       <footer className="article-footer">
