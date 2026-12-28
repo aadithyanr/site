@@ -1192,6 +1192,9 @@
   .site-copy,
   .site-back,
   .social-links,
+  .writing-rail,
+  .writing-index,
+  .article-header,
   .post,
   .company-preview {
     animation: none;
@@ -1200,4 +1203,23 @@
   .post-lightbox {
     animation: none;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .intro-paper {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: var(--canvas);
+    animation: uncover 0s 1500ms forwards;
+  }
+
+  html[data-glimm-transition]::view-transition-group(glimm-layer) {
+    backdrop-filter: url("#page-lens");
+  }
+}
+
+@keyframes uncover {
+  to { visibility: hidden; }
 }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import ContentWrapper from "@/components/ContentWrapper";
+import PageSweep from "@/components/PageSweep";
 import BackButton from "@/components/BackButton";
 
 export const metadata: Metadata = {
@@ -36,10 +37,12 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <main className="firefox-scrollbar-fix min-h-screen">
-          <ContentWrapper>
-            <BackButton />
-            {children}
-          </ContentWrapper>
+          <PageSweep>
+            <ContentWrapper>
+              <BackButton />
+              {children}
+            </ContentWrapper>
+          </PageSweep>
         </main>
         <Analytics />
       </body>
