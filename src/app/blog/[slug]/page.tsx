@@ -1,6 +1,6 @@
 import tx from "@/components/blog/Tablextract.module.css";
 import Tablextract from "@/components/blog/Tablextract";
-import Link from "next/link";
+import { TransitionLink as Link } from "glimm/next";
 import { notFound } from "next/navigation";
 import { getPostData } from "@/lib/blogs";
 import BlogMedia, { type BlogMediaKind } from "@/components/blog/BlogMedia";
@@ -50,8 +50,8 @@ const Post = async ({ params }: { params: { slug: string } }) => {
       </div>
 
       <footer className="article-footer">
-        <Link href="/blog">all writing</Link>
-        <Link href="/">home</Link>
+        <Link sweep={{ direction: "ttb" }} href="/blog">all writing</Link>
+        <Link sweep={{ direction: "ttb" }} href="/">home</Link>
       </footer>
     </article>
   );

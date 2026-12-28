@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "glimm/next";
 import moment from "moment";
 import { getSortedPosts } from "@/lib/blogs";
 

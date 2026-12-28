@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { TransitionLink as Link } from "glimm/next";
 import { usePathname } from "next/navigation";
 
 const BackButton = () => {
@@ -13,7 +13,7 @@ const BackButton = () => {
 
   return (
     <nav className="site-back" aria-label="Back">
-      <Link href={href}>← {label}</Link>
+      <Link sweep={{ direction: "ttb" }} href={href}>← {label}</Link>
     </nav>
   );
 };
