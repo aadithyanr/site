@@ -11,7 +11,7 @@ there’s a pdf on my laptop that has 17 tables in it. if i ran our parser and w
 
 by the time i figured this out i’d already spent a night training a model on the tables that had made it through the pipe.
 
-i called it [tablextract](https://tablextract.context.dev/). it takes an html page or a pdf and gives you back the tables as json, right in your browser.
+i called it [tablextract](https://context.dev/tablextract). it takes an html page or a pdf and gives you back the tables as json, right in your browser.
 
 [[tx:demo]]
 
@@ -127,4 +127,4 @@ haiku could see the page. by the time my model got a look at it, the parser had 
 
 i’d written a test to check that python and javascript agreed on 413,982 inputs. for the longest time i didn’t have one that counted the tables coming out of a pipe.
 
-[try tablextract](https://tablextract.context.dev/) · [source on github](https://github.com/context-dot-dev/tablextract)
+[try tablextract](https://context.dev/tablextract) · [source on github](https://github.com/context-dot-dev/tablextract)

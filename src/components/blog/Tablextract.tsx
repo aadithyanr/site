@@ -29,7 +29,7 @@ function Film() {
         playsInline
         muted
         poster={base + "demo.webp"}
-        src={base + "demo.mp4"}
+        src={base + "demo.mp4?v=2"}
         preload="auto"
         aria-label="tablextract converts café sales and a pdf tariff table into json"
         onPlay={() => setPlaying(true)}
@@ -48,7 +48,7 @@ function Film() {
         >
           {playing ? "Ⅱ  pause" : "▷  play"} · 10s
         </button>
-        <a href="https://tablextract.context.dev/">try your own table ↗</a>
+        <a href="https://context.dev/tablextract">try your own table ↗</a>
       </figcaption>
     </figure>
   );
